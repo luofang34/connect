@@ -1,0 +1,15 @@
+[book]
+title = "Посібник користувача Sokoly Connect"
+language = "uk"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/lang-switch.css"]
+additional-js = ["theme/lang-switch.js"]
+no-section-label = false

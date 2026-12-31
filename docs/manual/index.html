@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sokoly Connect User Manual / Посібник користувача Sokoly Connect</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #16202e;
+      --muted: #526173;
+      --border: #d7dfe8;
+      --accent: #1d5fd6;
+      --badge-bg: #fff4db;
+      --badge-fg: #7a4c00;
+      --badge-border: #f0cf85;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141b;
+        --surface: #171f2a;
+        --text: #e6edf5;
+        --muted: #98a8bc;
+        --border: #2a3646;
+        --accent: #5e9bff;
+        --badge-bg: #2f240d;
+        --badge-fg: #ffd67a;
+        --badge-border: #5c4516;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .status {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border: 1px solid var(--badge-border);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    }
+    a.card:hover, a.card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(29, 95, 214, 0.14);
+      outline: none;
+    }
+    .lang-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status">Pre-product &middot; Допродуктовий етап</div>
+    <h1>Sokoly Connect</h1>
+    <p class="lead">
+      Choose your language to open the Sokoly Connect User Manual.<br>
+      Оберіть мову, щоб відкрити посібник користувача Sokoly Connect.
+    </p>
+    <div class="grid">
+      <a class="card" href="en/index.html" hreflang="en" lang="en">
+        <div class="lang-code">EN &middot; English</div>
+        <h2>User Manual</h2>
+        <p>Local-first device pairing, scoped service sharing, browser guest guide, Passkeys, OpenID Federation 1.1 readiness, Rust SDK, and security model.</p>
+      </a>
+      <a class="card" href="uk/index.html" hreflang="uk" lang="uk">
+        <div class="lang-code">UK &middot; Українська</div>
+        <h2>Посібник користувача</h2>
+        <p>Локально-першочергове парування пристроїв, обмежений доступ до сервісів, браузерний клієнт, Passkey, готовність до OpenID Federation 1.1, Rust SDK та модель безпеки.</p>
+      </a>
+    </div>
+    <footer>
+      Local-first, accountless service sharing documentation. Do not expose production services with pre-product builds.<br>
+      Документація для локально-першочергового спільного доступу без облікових записів. Не відкривайте робочі сервіси на допродуктових збірках.
+    </footer>
+  </main>
+</body>
+</html>
