@@ -1,0 +1,21 @@
+[package]
+name = "connect-protocol"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "=0.22.1"
+connect-domain = { path = "../connect-domain" }
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["alloc"] }
+hex = "=0.4.3"
+p256 = { version = "=0.13.2", default-features = false, features = ["ecdsa", "sha256"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"
+subtle = "=2.6.1"
+thiserror = "=2.0.28"
+
+[lints]
+workspace = true

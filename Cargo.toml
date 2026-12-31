@@ -1,6 +1,12 @@
 [workspace]
 resolver = "3"
-members = ["crates/connect-domain"]
+members = [
+    "crates/connect-domain",
+    "crates/connect-protocol",
+    "crates/connect-sdk",
+    "crates/connect-runtime",
+    "crates/connect-cli",
+]
 exclude = ["spikes/loopback", "spikes/browser"]
 
 [workspace.package]

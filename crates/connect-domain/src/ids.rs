@@ -4,7 +4,7 @@ use core::num::NonZeroU128;
 macro_rules! identifiers {
     ($($name:ident),+ $(,)?) => {
         $(
-            #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+            #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
             pub struct $name(pub NonZeroU128);
         )+
     };
@@ -18,6 +18,9 @@ identifiers!(
     CredentialId,
     GrantId,
     SessionId,
+    InvitationId,
+    PasskeyId,
+    EnforcementReceiptId,
     NetworkId,
     NetworkMembershipId,
     NetworkPolicyId,
