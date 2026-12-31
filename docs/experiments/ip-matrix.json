@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "document": "Sokoly Connect Future Network IP Plane Experiment Matrix (N0)",
+  "status": "PENDING_DISPOSABLE_LAB",
+  "ip_plane_decision": {
+    "p1_share_state": "OFF",
+    "candidate_selection": "DEFERRED_PENDING_DISPOSABLE_LAB",
+    "runtime_guard": "connect-runtime RuntimeState.ip_plane_enabled defaults to false and FileDurableStore::load fails closed if true",
+    "unlock_target": "P3"
+  },
+  "candidates": [
+    {
+      "id": "quic_datagrams",
+      "label": "Authenticated QUIC Datagrams (e.g. Iroh 1.7.0 / noq-proto 1.7.0 RFC 9221)",
+      "notes": "Userspace transport; clear_address_lookup() and clear_relay_transports() enforced; explicit self-hosted relay optional."
+    },
+    {
+      "id": "os_wireguard",
+      "label": "Operating-System WireGuard (authorized disposable lab only)",
+      "notes": "Kernel/OS L3 tunnel with Noise_IKpsk2 and AllowedIPs cryptokey routing; requires privileged disposable lab interface."
+    }
+  ],
+  "offline_loopback_reference": {
+    "classification": "OFFLINE_LOOPBACK_BASELINE_ONLY",
+    "is_disposable_lab_evidence": false,
+    "command": "cargo run --locked --manifest-path spikes/loopback/Cargo.toml",
+    "platform": "Darwin arm64",
+    "rustc_version": "1.96.0 (ac68faa20 2026-05-25)",
+    "pinned_crates": {
+      "iroh": "1.7.0",
+      "noq": "1.7.0",
+      "noq-proto": "1.7.0",
+      "tokio": "1.55.1"
+    },
+    "verified_crate_constants": {
+      "noq_proto_initial_mtu_bytes": 1200,
+      "noq_proto_default_max_udp_payload_size_bytes": 1472
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "connect_us": 8616,
+        "stream_us": 1471,
+        "datagram_us": 743,
+        "max_datagram_bytes": 1351
+      },
+      {
+        "round": 2,
+        "connect_us": 5563,
+        "stream_us": 951,
+        "datagram_us": 482,
+        "max_datagram_bytes": 1351
+      },
+      {
+        "round": 3,
+        "connect_us": 6293,
+        "stream_us": 1280,
+        "datagram_us": 494,
+        "max_datagram_bytes": 1351
+      }
+    ],
+    "notes": "Single-process loopback (127.0.0.1:0) with discovery and relays disabled. Does NOT measure throughput, NAT, loss, RTT impairment, CPU, power, DNS isolation, or OS routing."
+  },
+  "raw_measurement_schema": {
+    "schema_version": "1.0.0",
+    "allowed_status": [
+      "PENDING_DISPOSABLE_LAB",
+      "MEASURED",
+      "FAILED",
+      "BLOCKED_NO_LAB"
+    ],
+    "required_top_level_fields": [
+      "schema_version",
+      "experiment_id",
+      "run_id",
+      "status",
+      "candidate",
+      "environment",
+      "parameters",
+      "measurements",
+      "artifacts",
+      "recorded_at_utc",
+      "operator_note"
+    ],
+    "environment_fields": {
+      "kind": "string (must equal 'disposable_lab')",
+      "os": "string",
+      "topology": "string",
+      "isolation_verified": "boolean",
+      "default_vendor_discovery_disabled": "boolean",
+      "default_vendor_relay_disabled": "boolean",
+      "git_commit_40": "string (40-char hex)",
+      "cargo_lock_sha256": "string (64-char hex)",
+      "rustc_version": "string",
+      "transport_stack_version": "string"
+    },
+    "parameter_fields": {
+      "payload_bytes": "integer | null",
+      "df_bit": "boolean | null",
+      "queried_max_payload_bytes": "integer | null",
+      "rtt_ms": "number | null",
+      "loss_pct": "number | null",
+      "nat_profile": "string | null",
+      "relay_mode": "string | null",
+      "dns_mode": "string | null",
+      "trial_index": "integer",
+      "duration_s": "number | null"
+    },
+    "measurement_fields": {
+      "delivered": "boolean | null",
+      "error_code": "string | null",
+      "goodput_mbps": "number | null",
+      "rtt_p50_ms": "number | null",
+      "rtt_p95_ms": "number | null",
+      "rtt_p99_ms": "number | null",
+      "jitter_ms": "number | null",
+      "loss_observed_pct": "number | null",
+      "wire_overhead_bytes_per_pkt": "number | null",
+      "fragment_count": "integer | null",
+      "handshake_ms": "number | null",
+      "failover_ms": "number | null",
+      "cpu_user_pct": "number | null",
+      "cpu_sys_pct": "number | null",
+      "context_switches_per_s": "number | null",
+      "wakeups_per_s": "number | null",
+      "rss_mib": "number | null",
+      "power_delta_mw": "number | null",
+      "energy_mwh_per_gib": "number | null",
+      "power_meter_unavailable_reason": "string | null",
+      "public_dns_queries_escaped": "integer | null",
+      "non_lab_egress_packets": "integer | null",
+      "spoofed_packets_forwarded": "integer | null",
+      "post_rollback_diff_lines": "integer | null",
+      "rollback_ms": "number | null"
+    },
+    "artifact_fields": {
+      "redacted_pcap_sha256": "string | null",
+      "pre_snapshot_sha256": "string | null",
+      "post_snapshot_sha256": "string | null",
+      "log_sha256": "string | null"
+    }
+  },
+  "experiments": [
+    {
+      "id": "N01",
+      "category": "mtu_payload_limits",
+      "title": "Payload/MTU sweep including exact max and max+1 boundary",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "payload_bytes_fixed": [256, 1200, 1280, 1420, 1500],
+        "payload_bytes_dynamic": ["exact_max", "exact_max_plus_1"],
+        "df_modes": [true, false],
+        "loopback_reference_note": "On Darwin arm64 loopback with iroh 1.7.0, exact_max=1351 and exact_max_plus_1=1352; re-query dynamically on every lab path."
+      },
+      "pass_criteria": [
+        "Every size <= exact_max delivers intact with zero silent truncation.",
+        "exact_max_plus_1 fails closed with explicit error (e.g. SendDatagramError::TooLarge / EMSGSIZE / ICMP PTB) when DF=1, or follows documented explicit fragmentation/clamping policy when DF=0.",
+        "1280 B IPv6 minimum MTU behavior is documented both before and after PMTUD (including QUIC INITIAL_MTU=1200 B).",
+        "No silent MTU black-holing."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N02",
+      "category": "loss_rtt_performance",
+      "title": "Latency, loss, jitter, and double-congestion-control matrix",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "rtt_ms": [20, 100],
+        "loss_pct": [0.0, 1.0],
+        "inner_protocols": ["udp", "tcp"],
+        "min_trials_per_cell": 5,
+        "duration_s_per_trial": 60
+      },
+      "pass_criteria": [
+        "All 4 RTT x loss cells measured for both UDP and TCP inner traffic across both candidates.",
+        "Record goodput, p50/p95/p99 latency, jitter, observed loss/retransmit ratio, and wire overhead bytes/packet.",
+        "Nested congestion-control behavior (TCP-in-QUIC-datagram vs TCP-in-WireGuard) explicitly characterized."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N03",
+      "category": "nat_relay_behavior",
+      "title": "NAT traversal and explicit self-hosted relay behavior (zero vendor defaults)",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "nat_profiles": ["direct_lan", "cone_to_cone", "symmetric_to_cone", "symmetric_to_symmetric"],
+        "relay_modes": ["disabled", "self_hosted_lab"],
+        "default_vendor_discovery_disabled": true,
+        "default_vendor_relay_disabled": true
+      },
+      "pass_criteria": [
+        "Zero packets sent to unconfigured/default vendor discovery or relay endpoints (non_lab_egress_packets == 0).",
+        "Record direct vs relayed path classification, handshake time, effective MTU under relay encapsulation, and failover latency.",
+        "If a candidate cannot traverse symmetric NAT without an external relay, record limitation explicitly rather than falling back to a vendor service."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N04",
+      "category": "cpu_power",
+      "title": "CPU, wakeup, memory, and power budget delta over measured idle baseline",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "profiles": [
+          {"name": "idle_keepalive", "duration_s": 600},
+          {"name": "interactive_64kbps", "duration_s": 300},
+          {"name": "sustained_bulk", "duration_s": 300}
+        ],
+        "subtract_baseline_idle": true
+      },
+      "pass_criteria": [
+        "Record user/sys CPU %, context switches/s, wakeups/s, and RSS MiB for sender, receiver, and relay (if used).",
+        "Record power_delta_mw and energy_mwh_per_gib on instrumented hardware, or null with explicit power_meter_unavailable_reason."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N05",
+      "category": "dns_isolation",
+      "title": "DNS isolation proving zero public DNS query leakage",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "dns_modes": ["disabled", "split_lab_zone", "negative_public_probe"],
+        "captured_ports": [53, 853, 443],
+        "test_zones": ["lab.invalid", "example.invalid"]
+      },
+      "pass_criteria": [
+        "public_dns_queries_escaped == 0 across all modes.",
+        "Split-DNS resolves only authorized lab zone inside the network scope without redirecting unrelated host lookups.",
+        "Host resolver configuration SHA-256 matches pre-test snapshot byte-for-byte after teardown."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N06",
+      "category": "route_lifecycle_rollback",
+      "title": "Local acceptance gate, route lifecycle, and crash-safe OS restore rollback",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "scenarios": [
+          "advertised_but_unaccepted_route",
+          "approved_and_locally_accepted_route",
+          "clean_shutdown_rollback",
+          "sigkill_crash_recovery_rollback"
+        ],
+        "snapshot_targets": ["routes", "interfaces", "addresses", "dns", "firewall_rules"]
+      },
+      "pass_criteria": [
+        "Advertised route without explicit local acceptance installs 0 OS routes.",
+        "post_rollback_diff_lines == 0 on both clean shutdown and forced SIGKILL crash recovery.",
+        "Record rollback_ms for both teardown paths."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N07",
+      "category": "authority_policy_source_filtering",
+      "title": "Independent authority, policy version fencing, source filtering, and negative non-network grants",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "negative_cases": [
+          "open_service_grant_attempts_ip_activation",
+          "passkey_assertion_attempts_network_join",
+          "openid_federation_chain_without_network_grant",
+          "stale_policy_revision_rejected",
+          "advertise_grant_attempts_use_subnet",
+          "use_subnet_grant_attempts_use_exit",
+          "spoofed_source_ipv4_and_ipv6_packets"
+        ]
+      },
+      "pass_criteria": [
+        "spoofed_packets_forwarded == 0 for both IPv4 and IPv6.",
+        "All non-network grants (OpenService, Passkey, OpenID Fed 1.1) fail closed when attempting IP activation, Join, Advertise, UseSubnet, or UseExit.",
+        "Stale policy revisions and unknown critical policy fields fail closed."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N08",
+      "category": "address_collision_overlap",
+      "title": "IPv4/IPv6 address collisions and overlapping prefixes across simultaneous networks",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "scenarios": [
+          "duplicate_overlay_ipv4_allocation",
+          "duplicate_overlay_ipv6_allocation",
+          "two_simultaneous_networks_overlapping_prefix",
+          "overlay_prefix_overlapping_host_lan"
+        ]
+      },
+      "pass_criteria": [
+        "Duplicate IPv4/IPv6 assignments are rejected fail-closed with zero silent takeover.",
+        "Overlapping prefixes across simultaneous networks or with host LAN are rejected or strictly isolated with 0 cross-network hijacked packets."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N09",
+      "category": "teardown_assignment_failure",
+      "title": "Interface teardown, abrupt link removal, and failed address assignment",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "scenarios": [
+          "clean_interface_down_under_load",
+          "abrupt_tun_or_link_removal_under_load",
+          "address_assignment_collision_failure",
+          "address_assignment_permission_denied"
+        ]
+      },
+      "pass_criteria": [
+        "Forwarding halts fail-closed on interface loss with 0 packets silently leaked to host public interface.",
+        "Failed address assignment leaves 0 partial routes, DNS entries, or firewall rules.",
+        "Clean retry succeeds after fault clears."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    },
+    {
+      "id": "N10",
+      "category": "key_rotation_share_isolation",
+      "title": "Transport key rotation preserving logical ID/address and membership removal without breaking Share mode",
+      "environment": "disposable_lab",
+      "candidates": ["quic_datagrams", "os_wireguard"],
+      "parameters": {
+        "scenarios": [
+          "rotate_transport_key_preserve_logical_id_and_ip",
+          "old_transport_key_rejected_immediately",
+          "remove_network_membership_personal_share_continues",
+          "disable_or_remove_device_revokes_both_planes"
+        ]
+      },
+      "pass_criteria": [
+        "Transport key rotation preserves PrincipalId, DeviceId, and assigned overlay IP lease while rejecting the revoked transport key immediately.",
+        "Removing NetworkMembershipId terminates IP plane with 0 orphan routes while unrelated personal Share (Context::Personal + OpenService) remains operational.",
+        "Full device removal revokes both network and Share planes with post_rollback_diff_lines == 0."
+      ],
+      "rollback_required": true,
+      "status": "PENDING_DISPOSABLE_LAB",
+      "measurements": null
+    }
+  ]
+}
