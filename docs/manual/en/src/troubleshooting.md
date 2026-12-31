@@ -33,11 +33,18 @@ All protocol and SDK errors expose stable string codes suitable for logs, automa
 | `CONNECT_UNSUPPORTED_VERSION` | Unsupported wire DTO version. Align producer and consumer protocol versions. |
 | `CONNECT_UNKNOWN_CRITICAL_FIELD` | Message carried an unknown critical field; rejected fail-closed. |
 | `CONNECT_UNKNOWN_ENVELOPE_FIELD` | Unexpected envelope field encountered during strict decoding. |
+| `CONNECT_INVALID_ENCODING` | Wire payload encoding is malformed or non-canonical. Verify sender serializer compatibility. |
+| `CONNECT_SERIALIZATION_ERROR` | Failed to serialize or deserialize a protocol/SDK payload. Inspect schema and field bounds. |
+| `CONNECT_INVALID_REQUEST` | Request failed basic validation (missing or malformed required field). Correct request inputs and retry. |
+| `CONNECT_INVALID_PUBLIC_KEY` | Supplied public key bytes or encoding are invalid. Re-export the key in the expected format. |
+| `CONNECT_INVALID_SIGNATURE` | Cryptographic signature verification failed. Confirm signing key, message transcript, and algorithm. |
 | `CONNECT_TRANSPORT_KEY_MISMATCH` | Active transport endpoint key does not match expected peer binding. |
 | `CONNECT_HANDSHAKE_MISMATCH` | Channel-bound transcript/nonce/peer-ID mismatch or stale replay. Re-run handshake on the current connection. |
 | `CONNECT_CREDENTIAL_INVALID` | Application credential signature invalid or expired. Rotate or re-issue credential. |
 | `CONNECT_DEVICE_REMOVED` | Logical device was durably removed. Remains denied across restarts until explicitly re-paired. |
 | `CONNECT_DEVICE_UNAVAILABLE` | Target device is offline or unreachable on the configured transport/relay. |
+| `CONNECT_SESSION_UNAVAILABLE` | Active session is missing, closed, or unreachable. Re-establish the channel-bound session before retrying. |
+| `CONNECT_STORAGE_ERROR` | Durable state store read/write/lock failed. Verify `--state-dir` permissions, lock state, and free disk space. |
 
 ### Services, Guest Passes, Grants & Enforcement
 
