@@ -31,7 +31,7 @@ wasm-bindgen --target web --out-name check --out-dir target/web \
 python3 check.py
 ```
 
-Use `CHROMIUM` to point at a system Chromium executable. A single engine name selects a diagnostic run. The runner serves only generated files on loopback. It checks the compiled prefilter, not browser-to-native transport or credential verification.
+Use `CHROMIUM` to point at a system Chromium executable. Each engine also accepts its uppercase name followed by `_EXECUTABLE` to select a compatible Playwright binary. A single engine name selects a diagnostic run. The runner serves only generated files on loopback. It checks the compiled prefilter, not browser-to-native transport or credential verification.
 
 ## Next acceptance boundary
 

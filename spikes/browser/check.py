@@ -30,7 +30,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         with sync_playwright() as pw:
             engine = getattr(pw, sys.argv[1])
             opts = {}
-            if engine == pw.chromium and os.getenv("CHROMIUM"):
+            if os.getenv(engine.name.upper() + "_EXECUTABLE"):
+                opts["executable_path"] = os.environ[engine.name.upper() + "_EXECUTABLE"]
+            elif engine == pw.chromium and os.getenv("CHROMIUM"):
                 opts["executable_path"] = os.environ["CHROMIUM"]
             browser = engine.launch(**opts)
             try:
