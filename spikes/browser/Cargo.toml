@@ -1,0 +1,13 @@
+[workspace]
+[package]
+name = "connect-browser-check"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+connect-domain = {path = "../../crates/connect-domain"}
+wasm-bindgen = "=0.2.130"
